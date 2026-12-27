@@ -1,0 +1,40 @@
+---
+title: "Exploratory Analysis: Fuel Efficiency of Cars"
+author: " Berven Zhakata"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.width = 7, fig.height = 4.5)
+library(ggplot2)
+```
+
+## 1. Question
+Which car characteristics are associated with higher fuel consumption (miles per gallon)?
+
+## 2. Data
+```{r data}
+data(mtcars)
+str(mtcars)
+summary(mtcars$mpg)
+```
+
+## 3. Visualisation
+```{r plot}
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point(size = 3, colour = "#6366f1") +
+  geom_smooth(method = "lm", se = TRUE, colour = "#ec4899") +
+  labs(x = "Weight (1000 lbs)", y = "Miles per gallon",
+       title = "Heavier cars use more fuel")
+```
+
+## 4. Model
+```{r model}
+fit <- lm(mpg ~ wt + hp, data = mtcars)
+summary(fit)
+```
+
+## 5. Conclusion (plain language)
+Both vehicle weight and horsepower have a strong, statistically significant negative relationship with fuel efficiency—together explaining roughly 83% of the variation in miles per gallon ($R^2 = 0.83$, $p < 0.001$). Specifically, every additional 1,000 lbs of vehicle weight reduces fuel economy by approximately 3.88 mpg when holding horsepower constant. Because this analysis is based on a small historical sample of 32 vehicles ($n = 32$), the results should be treated as exploratory rather than predictive of modern vehicle designs; a logical next step would be to validate the model on a larger, contemporary automotive dataset with non-linear terms.
+
